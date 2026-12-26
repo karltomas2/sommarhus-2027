@@ -19,7 +19,7 @@ const olika=(d,f)=>{const h=har(d),t=h.map(w=>f(d.ve[w]));return new Set(t).size
 const card=d=>{const h=har(d),P=h.map(w=>parts(d,w)),topp=Math.max(MAX,...h.map(w=>tot(d,w)));
 return `<article id="h-${d.k}" data-co="${d.co}"><div class="vm"><img class="stor" src="${d.pics[0]}${FOTO}960" alt="Airbnb-foto av huset i ${e(d.place)}" loading="lazy" referrerpolicy="no-referrer"><div class="tum">${d.pics.map((u,i)=>`<button data-foto="${u}" aria-label="Visa bild ${i+1}" aria-pressed="${!i}"><img src="${u}${FOTO}240" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}</div>${karta(d,'')}</div>
 <div class="body"><h3>${e(d.place)}</h3><p class="ti">${fl(d.co)}${e(d.co)}. ${e(d.title)}</p><p class="bad">${/^Ingen/.test(d.om[2][2])?'Ingen pool':/^Delad/.test(d.om[2][2])?'Delad pool':'Egen pool'}, bad i ${{hav:'havet',sjö:'sjö',flod:'flod'}[d.bad[0]]} ${d.bad[1]} km bort</p>
-<div class="v2">${WS.map(w=>{const t=tot(d,w);return `<div><small>${vecka(d,w)}</small>${t==null?'<strong class="no">Går inte att boka</strong>':`<strong class="${t>MAX?'hot':''}">${kr(t)}</strong><span>per familj, ${kr(Math.abs(MAX-t))} ${t>MAX?'över':'under'} budget</span>`}</div>`}).join('')}</div><p class="sk">${skillnad(d)}</p>
+<div class="v2">${WS.map(w=>{const t=tot(d,w);return `<div><small>${vecka(d,w)}</small>${t==null?'<strong class="no">Går inte att boka</strong>':`<strong class="${t>MAX?'hot':''}">${kr(t)}</strong><span>per familj, ${t>MAX&&t<=MAX+5000?'strax över 70 000 kr':kr(Math.abs(MAX-t))+(t>MAX?' över':' under')+' budget'}</span>`}</div>`}).join('')}</div><p class="sk">${skillnad(d)}</p>
 ${h.some(w=>d.ve[w].byte)?`<p class="nej"><b>Inte direktflyg.</b> Flyget till ${e(d.city)} har ett byte. ${e(d.ve[h.find(w=>d.ve[w].byte)].byte)}</p>`:''}${d.box?`<p class="nej"><b>${e(d.box[0])}</b> ${e(d.box[1])}</p>`:''}${h.some(w=>!d.ve[w].avb)?`<p class="nej"><b>Ingen fri avbokning${h.every(w=>!d.ve[w].avb)?'':' '+h.filter(w=>!d.ve[w].avb).map(w=>per(d.ve[w])).join(' och ')}.</b> Läs villkoren på Airbnb innan ni bokar.</p>`:''}
 <div class="ort"><figure><img src="${d.ort.img}" alt="${e(d.ort.cap)}" loading="lazy"><figcaption>${e(d.ort.cap)}. <a href="${e(d.ort.src)}">${e(d.ort.cred)}</a></figcaption></figure><p>${e(d.ort.txt)}</p></div>
 <dl class="om">${betyg(d).map(o=>`<div><dt>${o[0]}</dt><dd>${pr(o[1])}<b>${o[0]==='Airbnb-gästerna'?d.rate:o[1]}</b></dd><dd>${e(o[2])}</dd></div>`).join('')}<div><dt>Snitt</dt><dd>${pr(snitt(d))}<b>${snitt(d).toFixed(1).replace('.',',')}</b></dd><dd></dd></div></dl>
@@ -59,12 +59,11 @@ $('list').onclick=v=>{const f=v.target.closest('[data-foto]'),a=v.target.closest
  else if(a){v.preventDefault();go(a.dataset.go)}};
 $('so').onclick=v=>{const b=v.target.closest('button');if(b){so=b.dataset.so;draw();if(document.querySelector('.rad').getBoundingClientRect().top<=0)$('list').scrollIntoView();folj()}};
 /* Var är jag? Följer med i vänsterkanten, på mobil i sorteringsraden */
-$('var').innerHTML=LO.map(c=>`<button data-land="${c}">${fl(c)}<span>${c}<small></small></span></button>`).join('');
-const plats=()=>{const y=innerHeight*.4,l=$('list').getBoundingClientRect(),inne=l.top<y&&l.bottom>y;$('var').classList.toggle('pa',inne);$('har').hidden=!inne;if(!inne)return;
+for(const i of ['var','har','topp'])$(i).innerHTML=LO.map(c=>`<button data-land="${c}">${fl(c)}<span>${c}<small></small></span></button>`).join('');
+const plats=()=>{const y=innerHeight*.4,l=$('list').getBoundingClientRect(),inne=l.top<y&&l.bottom>y;$('var').classList.toggle('pa',inne);if(!inne){for(const b of $('har').children){b.removeAttribute('aria-current');b.querySelector('small').textContent=''}return}
  let nu=null;for(const x of $('list').querySelectorAll('[data-co]')){if(x.getBoundingClientRect().top>y)break;nu=x}if(!nu)return;
  const c=nu.dataset.co,alla=[...$('list').querySelectorAll('article')],lag=so==='land'?alla.filter(a=>a.dataset.co===c):alla,i=lag.indexOf(nu)+1,t=i?`${i} av ${lag.length}`:`${lag.length} hus`;
- for(const b of $('var').children){const v=b.dataset.land===c;b.toggleAttribute('aria-current',v);b.querySelector('small').textContent=v?t:''}
- const m=`${fl(c)}<b>${c}</b> ${t}`;if($('har').innerHTML!==m)$('har').innerHTML=m};
+ for(const r of [$('var'),$('har')])for(const b of r.children){const v=b.dataset.land===c,ny=v&&!b.hasAttribute('aria-current');b.toggleAttribute('aria-current',v);b.querySelector('small').textContent=v?t:'';if(ny&&r.id==='har')r.scrollLeft=b.offsetLeft-r.offsetLeft-12}};
 let vantar=0;const folj=()=>{if(!vantar)vantar=requestAnimationFrame(()=>{vantar=0;plats()})};addEventListener('scroll',folj,{passive:true});addEventListener('resize',folj);
-$('var').onclick=v=>{const b=v.target.closest('button');if(!b)return;if(so!=='land'){so='land';draw()}document.getElementById('l-'+b.dataset.land).scrollIntoView();folj()};
+$('var').onclick=$('har').onclick=$('topp').onclick=v=>{const b=v.target.closest('button');if(!b)return;if(so!=='land'){so='land';draw()}document.getElementById('l-'+b.dataset.land).scrollIntoView();folj()};
 draw();plats();if(location.hash.length>1)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
