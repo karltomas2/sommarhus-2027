@@ -1,54 +1,50 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sommarhus 2027</title>
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#123b33">
-<meta name="description" content="22 hus för tre familjer. Dra i reglagen och se vilka som passar.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123b33'/%3E%3Cpath d='M4 25 13 9l5 8 3-4 7 12z' fill='%23ffc629'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#8fd8e2">
+<meta name="description" content="22 hus för tre familjer sommaren 2027, med pris för två olika veckor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2335a9b5'/%3E%3Cpath d='M4 17 16 6l12 11z' fill='%23d2361f'/%3E%3Cpath d='M8 17h16v9H8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
-<body>
-<header class="topp">
- <h1>Var ska vi bo i sommar?</h1>
- <fieldset class="vecka" id="vecka"><legend class="dold">Vilken vecka</legend>
-  <button data-w="x">Valfri vecka</button><button data-w="26">28 juni–5 juli</button><button data-w="28">Vecka 28</button></fieldset>
- <button class="dela" id="dela">Dela mina val</button>
-</header>
-<div id="fran" class="fran" hidden></div>
-<div class="yta">
- <aside class="panel" id="panel" aria-label="Reglage">
-  <div class="phuvud"><div class="flikar" role="tablist" id="flikar">
-   <button role="tab" id="f-krav" aria-controls="t-krav">Krav</button><button role="tab" id="f-vikt" aria-controls="t-vikt">Viktigt för oss</button><button role="tab" id="f-budget" aria-controls="t-budget">Budget</button></div>
-   <button class="stang" id="pstang" aria-label="Stäng reglagen">×</button></div>
-  <div role="tabpanel" id="t-krav" aria-labelledby="f-krav"><p class="hj">Varje prick är ett hus. Dra tills bara de ni vill ha är kvar.</p><div id="krav"></div>
-   <h3>Måste finnas</h3><div class="val" id="kryss"></div><h3>Länder</h3><div class="val" id="lander"></div></div>
-  <div role="tabpanel" id="t-vikt" aria-labelledby="f-vikt" hidden><p class="hj">Dra upp det ni bryr er om. Då räknas procenten om och listan sorteras efter vad som passar er bäst.</p><div id="vikter"></div></div>
-  <div role="tabpanel" id="t-budget" aria-labelledby="f-budget" hidden><p class="hj">Totalpriset räknas per familj. Ändra det ni själva styr över.</p><div id="budget"></div>
-   <p class="hj">Boende, flyg och hyrbil kommer från sökningarna. Bränsle och vägtull är satta till 1 500 kr.</p></div>
-  <div class="pfot"><button id="nolla">Nollställ</button><button id="visa" class="stark"></button></div>
- </aside>
- <main>
-  <section class="kartyta" aria-label="Karta"><div id="karta"></div><p class="antal" id="antal" aria-live="polite"></p><button id="kanada" class="kanada"></button></section>
-  <div class="rad"><button id="oppna" class="stark oppna">Reglage</button>
-   <label>Sortera <select id="sort"><option value="pass">Passar oss bäst</option><option value="pris">Lägst pris</option><option value="rate">Högst Airbnb-betyg</option><option value="sval">Svalast</option><option value="flyg">Kortast bilresa</option></select></label>
-   <button id="barafav" aria-pressed="false">Bara favoriter</button></div>
-  <div id="tips"></div>
-  <div id="lista"></div>
- </main>
-</div>
-<section class="lander"><h2>Länderna i korthet</h2><div id="land"></div></section>
-<section class="om"><h2>Så är siffrorna framtagna</h2><div class="spalt">
-<p><b>Priser och lediga veckor</b> lästes på Airbnb och Google Flights 24 till 26 december 2026. De ändras, så kontrollera innan ni bokar. Att ett hus inte går att boka en vecka kan bero på att det är upptaget eller att det bara hyrs ut lördag till lördag.</p>
-<p><b>Totalpriset</b> är per familj på fyra: en tredjedel av huset, flyg från Arlanda för fyra vuxna, väskor, en hyrbil per familj, mat och aktiviteter. Hyrbilen är vår uppskattning.</p>
-<p><b>Procenten</b> räknar ihop det ni dragit upp under Viktigt för oss. Billigast och svalast får högst poäng på sina skalor.</p>
-<p><b>Betygen 1 till 5</b> är våra egna. Badet får 5 när en badplats ligger inom 1,5 km, eller när huset har pool och högst 6 km till badplats. Bergsvandring är bilvägen till en bra start.</p>
-<p><b>Restauranger</b> är räknade i Google Maps, fågelvägen från Airbnbs ungefärliga läge. I städer kan det finnas fler.</p>
-<p><b>Värmen</b> är medelvärden för 2017 till 2026 från <a href="https://open-meteo.com/">Open-Meteo</a>. För Loire, Baskien och Kanada gäller de området, inte exakt huset.</p>
-<p><b>Aktiviteter för barn.</b> De flesta höghöjdsbanor, forsränning och canyoning går bra från ungefär 8 år. De tuffaste turerna kräver ofta 12 år eller 1,40 m.</p>
-<p><b>Bilderna</b> på husen hämtas från Airbnb. Ortsbilderna kommer från Wikimedia Commons, med fotograf angiven vid varje bild.</p>
-</div></section>
-<div class="tray" id="tray" hidden></div>
-<dialog id="hus" aria-label="Om huset"></dialog><dialog id="jmf" aria-label="Jämförelse"></dialog>
-<div id="besked" role="status"></div>
-<script src="vendor/leaflet.js"></script><script src="karta.js"></script><script src="data.js"></script><script src="app.js"></script>
-</body></html>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css?v=2"></head><body><div id="kartan" hidden></div>
+<header><svg viewBox="0 -230 1200 630" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration av berg, en sjö med kanot och ett hus med pool">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8e2"/><stop offset="1" stop-color="#fbe3c4"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35a9b5"/><stop offset="1" stop-color="#0b4a55"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 -230h1200v630H0z"/><circle cx="930" cy="-20" r="46" fill="#fff4d6"/>
+<path fill="#9cc7cf" d="M0 210C90 150 130 120 200 90c50 40 80 70 130 90 60-50 110-90 170-130 70 50 120 110 190 130 60-30 110-70 170-80 80 30 130 90 200 100 50-20 90-40 140-50v130H0z"/>
+<path fill="#fff" d="M500 50c-26 17-50 36-74 56 20-4 30 8 44 2 14-8 24 6 38 4 14-4 26 8 46 4-18-24-34-46-54-66zM200 90c-18 8-34 16-50 26 16 0 24 8 38 4 14-2 24 8 46 2z"/>
+<path fill="#4f929b" d="M0 250c120-60 200-80 300-40 90 34 150 10 250-20 110-30 190 40 300 30 130-10 220-60 350-20v90H0z"/>
+<path fill="#1f6d63" d="M0 270c90-34 190-30 280-6 60 16 120 12 170 16H0zM760 280c110-40 260-50 440-34v44H760z"/>
+<path fill="url(#l)" d="M0 278h1200v122H0z"/><path stroke="#bfe9ea" stroke-width="3" stroke-linecap="round" d="M150 310h110M330 330h70M560 306h150M480 352h90"/>
+<g class="kanot"><path fill="#083a43" opacity=".45" d="M392 366c40 10 130 10 170 0z"/><path fill="#d2361f" d="M380 346c30 24 160 24 190 0-50 8-140 8-190 0z"/><path fill="#0b2f36" d="M440 346c0-20 8-30 18-30s16 12 16 30zM500 346c0-20 8-30 18-30s16 12 16 30z"/><circle cx="458" cy="306" r="9" fill="#e9b48c"/><circle cx="518" cy="306" r="9" fill="#e9b48c"/><path stroke="#fbe3c4" stroke-width="5" stroke-linecap="round" d="M430 300l62 62"/></g>
+<path fill="#2c7f5b" d="M740 400c40-60 150-100 460-104v104z"/><path fill="#fff" d="M940 238h170v86H940z"/><path fill="#cfe0dd" d="M1060 238h50v86h-50z"/><path fill="#d2361f" d="M922 242l58-46h112l36 46z"/><path fill="#0b4a55" d="M962 258h26v28h-26zM1006 258h26v28h-26zM1072 270h26v54h-26z"/>
+<path fill="#fbe3c4" d="M850 342h226l24 40H826z"/><path fill="#5fd0dc" d="M864 348h200l16 26H846z"/><path fill="#14523f" d="M1150 330c-22-50-20-110 2-156 22 46 26 106 6 156z"/>
+</svg><div class="hero"><div class="in"><h1>22 hus för sommaren 2027</h1><p>För tre familjer, med pris för både 28 juni–5 juli och vecka 28.</p></div></div></header>
+<section class="band"><div class="in"><div class="kh"><h2>Alla hus på kartan</h2><p>Klicka på ett hus för att hoppa till det. Mont-Tremblant ligger i Kanada, utanför kartan.</p></div><svg id="big" role="img" aria-label="Karta över sydvästra Europa med husen. Samma hus finns i listan längre ner."></svg><div id="val" aria-live="polite"></div></div></section>
+<nav class="rad" aria-label="Sortera och hoppa"><div class="in"><fieldset id="so"><legend>Sortera</legend><button class="t" data-so="land">Per land</button><button class="t" data-so="snitt">Högst betyg</button><button class="t" data-so="tot">Lägst pris</button><button class="t" data-so="sval">Svalast</button><button class="t" data-so="akt">Flest aktiviteter</button></fieldset><p id="hopp"></p></div></nav>
+<main id="list"></main>
+<section class="band"><div class="in"><h2>Med barn mellan 9 och 14</h2><p class="facts" style="font-size:17px;max-width:70ch">Nästan allt går bra från 8 år. Det som skiljer är de tuffaste turerna, där 12 år eller längden avgör. Gränserna varierar mellan arrangörerna, så kontrollera innan ni bokar.</p><div class="lg">
+<div><h3>Paddling</h3><p>Ardèche på egen hand kräver <a href="https://www.checkyeti.com/blog/fr/canoe-ardeche-tout-savoir">7 år och simkunnighet</a>.</p></div>
+<div><h3>Forsränning</h3><p>Oftast från 6 till 8 år: <a href="https://hautesavoiemontblanc-tourisme.com/en/offers/rafting-down-the-giffre-river-morillon-en-5830675/">Giffre</a> och <a href="https://www.manawa.com/fr-FR/activite/france/lac-de-serre-poncon/rafting/decouverte-du-rafting-sur-la-durance-depuis-saint-clement-sur-durance-pres-dembrun/6578">Durance</a>. Långa eller hårda turer kräver ofta 12 år.</p></div>
+<div><h3>Canyoning och via ferrata</h3><p>Canyoning för nybörjare börjar ofta vid <a href="https://provence-alpes-cotedazur.com/sejourner/informations-pratiques/tous-les-services-pratiques/bureau-des-guides-dembrun-embrun-fr-3045295/">8 år och 1,40 m</a>. Via ferratan <a href="https://www.funbooker.com/fr/annonce/via-ferrata-des-orres-pres-d-embrun-05/voir">Marcelinas</a> kräver 12 år.</p></div>
+<div><h3>Höghöjdsbanor</h3><p>Här avgör längden. Högsta banorna kräver ofta 1,40 till 1,50 m, till exempel i <a href="https://www.visitdolomitibellunesi.com/en/what-to-do/adrenalin/adventure-parks/caralte-adventure-park">Caralte</a> i Dolomiterna. Kortare barn får enklare banor.</p></div></div></div></section>
+<section class="band zone"><div class="in"><h2>Så är siffrorna framtagna</h2><div class="notes">
+<p><b>Veckorna.</b> Den tidiga veckan är måndag 28 juni till måndag 5 juli. Vecka 28 är måndag 12 till måndag 19 juli. Två hus går då bara att boka 10 till 17 juli, och det står på kortet.</p>
+<p><b>Hus.</b> Totalpris från Airbnb för sju nätter, delat lika mellan tre familjer. Priser och lediga veckor lästes 24 till 26 december 2026 och ändras, så kontrollera innan ni bokar.</p>
+<p><b>Går inte att boka.</b> Huset kan vara upptaget den veckan, eller bara hyras ut lördag till lördag.</p>
+<p><b>Sängplatser.</b> Dubbelsäng, våningssäng och bäddsoffa är två platser, enkelsäng en. Spjälsängar räknas inte.</p>
+<p><b>Eget sovrum per par.</b> Ja betyder att varje par får ett eget rum och att barnen får plats i de andra.</p>
+<p><b>Värme.</b> Medelvärden för 2017 till 2026 från <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a>. Det är beräknat väder, inte en mätstation. För Loire, Baskien och Kanada gäller det området, inte exakt huset.</p>
+<p><b>Flyg.</b> Google Flights, Arlanda tur och retur för fyra vuxna. Tolv platser i samma bokning kan bli dyrare.</p>
+<p><b>Bil.</b> Vår uppskattning för en bil per familj. 1 500 kr för bränsle och vägtull ingår.</p>
+<p><b>Mat, aktiviteter och bagage.</b> Antaganden per familj: 14 000 kr för mat, 4 500 kr för aktiviteter och 2 500 kr för väskor.</p>
+<p><b>Betyg: restauranger.</b> Google Maps, fågelvägen från Airbnbs ungefärliga läge. 5 kräver minst 15 ställen inom en kilometer med minst 4,3 i betyg och 50 omdömen, 4 kräver fem.</p>
+<p><b>Betyg: sjö, hav eller pool.</b> 5 är badplats inom 1,5 km, eller egen pool och högst 6 km till badplats. 4 är egen pool med längre väg. 3 är delad pool och högst 6 km till badplats, 2 är delad pool och längre. 1 är ingen pool och mer än 1,5 km till badplats, som i Pieve di Cadore och Mont-Tremblant.</p>
+<p><b>Betyg: bergsvandring.</b> Bilväg till en bra start: 5 är högst 10 minuter, 4 högst 20, 3 högst 35, 2 högst en timme och 1 längre.</p>
+<p><b>Betyg: flygplats.</b> 5 är högst 45 minuter med bil, 4 högst 75, 3 högst 100, 2 högst 150 och 1 längre. Utan köer.</p>
+<p><b>Betyg: vandring.</b> Vår egen bedömning av området, inte uppmätt.</p>
+<p><b>Snittbetyg.</b> Medelvärdet av alla sex, där gästernas betyg på Airbnb väger lika mycket som de andra.</p>
+<p><b>Folkmängd.</b> Vår bedömning utifrån skolloven <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31952?lang=fr">i Frankrike</a> och <a href="https://www.kmk.org/service/ferienregelung/ferienkalender.html">i Tyskland</a>. Ökningen i Frankrike kommer från <a href="https://www.atout-france.fr/sites/default/files/imce/atout-france_saison_estivale_chiffres_cles_2023_v3008.pdf">Atout France 2023</a>, och gäller hela landet, inte enskilda orter.</p>
+<p><b>Prisnivåer.</b> <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table">Eurostat 2024</a>, omräknat så att Sverige är utgångspunkten.</p>
+<p><b>Bilder och kartor.</b> Husbilderna hämtas från Airbnb. Ortsbilderna kommer från Wikimedia Commons, med fotograf vid varje bild. Kartunderlaget är Natural Earth.</p>
+</div></div></section>
+<script src="data.js?v=2"></script><script src="app.js?v=2"></script></body></html>
