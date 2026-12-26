@@ -2,11 +2,11 @@
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sommarhus 2027</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#8fd8e2">
-<meta name="description" content="22 hus för tre familjer sommaren 2027, med pris för två olika veckor.">
+<meta name="description" content="36 hus för tre familjer sommaren 2027, med pris för två olika veckor.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2335a9b5'/%3E%3Cpath d='M4 17 16 6l12 11z' fill='%23d2361f'/%3E%3Cpath d='M8 17h16v9H8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=5"></head><body><div id="kartan" hidden></div>
+<link rel="stylesheet" href="style.css?v=6"></head><body><div id="kartan" hidden></div>
 <header><svg viewBox="0 -230 1200 630" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration av berg, en sjö med kanot och ett hus med pool">
 <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8e2"/><stop offset="1" stop-color="#fbe3c4"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35a9b5"/><stop offset="1" stop-color="#0b4a55"/></linearGradient></defs>
 <path fill="url(#s)" d="M0 -230h1200v630H0z"/><circle cx="1040" cy="-40" r="46" fill="#fff4d6"/>
@@ -18,8 +18,8 @@
 <g class="kanot"><path fill="#083a43" opacity=".45" d="M392 366c40 10 130 10 170 0z"/><path fill="#d2361f" d="M380 346c30 24 160 24 190 0-50 8-140 8-190 0z"/><path fill="#0b2f36" d="M440 346c0-20 8-30 18-30s16 12 16 30zM500 346c0-20 8-30 18-30s16 12 16 30z"/><circle cx="458" cy="306" r="9" fill="#e9b48c"/><circle cx="518" cy="306" r="9" fill="#e9b48c"/><path stroke="#fbe3c4" stroke-width="5" stroke-linecap="round" d="M430 300l62 62"/></g>
 <path fill="#2c7f5b" d="M740 400c40-60 150-100 460-104v104z"/><path fill="#fff" d="M940 238h170v86H940z"/><path fill="#cfe0dd" d="M1060 238h50v86h-50z"/><path fill="#d2361f" d="M922 242l58-46h112l36 46z"/><path fill="#0b4a55" d="M962 258h26v28h-26zM1006 258h26v28h-26zM1072 270h26v54h-26z"/>
 <path fill="#fbe3c4" d="M850 342h226l24 40H826z"/><path fill="#5fd0dc" d="M864 348h200l16 26H846z"/><path fill="#14523f" d="M1150 330c-22-50-20-110 2-156 22 46 26 106 6 156z"/>
-</svg><div class="hero"><div class="in"><h1>22 hus för sommaren 2027</h1><p>För tre familjer, med pris för både 28 juni–5 juli och vecka 28.</p></div></div></header>
-<section class="band"><div class="in"><div class="kh"><h2>Alla hus på kartan</h2><p>Klicka på ett hus för att hoppa till det. Mont-Tremblant ligger i Kanada, utanför kartan.</p></div><div id="topp" class="flr" role="group" aria-label="Hoppa till land"></div><svg id="big" role="img" aria-label="Karta över sydvästra Europa med husen. Samma hus finns i listan längre ner."></svg><div id="val" aria-live="polite"></div></div></section>
+</svg><div class="hero"><div class="in"><h1>36 hus för sommaren 2027</h1><p>För tre familjer, med pris för både 28 juni–5 juli och vecka 28.</p></div></div></header>
+<section class="band"><div class="in"><div class="kh"><h2>Alla hus på kartan</h2><p>Klicka på ett hus för att hoppa till det. De tre husen i Kanada ligger utanför kartan.</p></div><div id="topp" class="flr" role="group" aria-label="Hoppa till land"></div><svg id="big" role="img" aria-label="Karta över Syd- och Västeuropa med husen. Samma hus finns i listan längre ner."></svg><div id="val" aria-live="polite"></div></div></section>
 <nav class="rad" aria-label="Sortera och hoppa"><div class="in"><fieldset id="so"><legend>Sortera</legend><button class="t" data-so="land">Per land</button><button class="t" data-so="snitt">Högst betyg</button><button class="t" data-so="tot">Lägst pris</button><button class="t" data-so="sval">Svalast</button><button class="t" data-so="akt">Flest aktiviteter</button></fieldset><div id="har" class="flr"></div></div></nav>
 <nav id="var" aria-label="Länder"></nav>
 <main id="list"></main>
@@ -30,23 +30,24 @@
 <div><h3>Höghöjdsbanor</h3><p>Här avgör längden. Högsta banorna kräver ofta 1,40 till 1,50 m, till exempel i <a href="https://www.visitdolomitibellunesi.com/en/what-to-do/adrenalin/adventure-parks/caralte-adventure-park">Caralte</a> i Dolomiterna. Kortare barn får enklare banor.</p></div></div></div></section>
 <section class="band zone"><div class="in"><h2>Så är siffrorna framtagna</h2><div class="notes">
 <p><b>Veckorna.</b> Den tidiga veckan är måndag 28 juni till måndag 5 juli. Vecka 28 är måndag 12 till måndag 19 juli. Två hus går då bara att boka 10 till 17 juli, och det står på kortet.</p>
-<p><b>Hus.</b> Totalpris från Airbnb för sju nätter, delat lika mellan tre familjer. Priser och lediga veckor lästes 24 till 26 december 2026 och ändras, så kontrollera innan ni bokar.</p>
+<p><b>Hus.</b> Totalpris från Airbnb för sju nätter, delat lika mellan tre familjer. Priser och lediga veckor lästes 24 till 27 december 2026 och ändras, så kontrollera innan ni bokar.</p>
 <p><b>Går inte att boka.</b> Huset kan vara upptaget den veckan, eller bara hyras ut lördag till lördag.</p>
 <p><b>Sängplatser.</b> Dubbelsäng, våningssäng och bäddsoffa är två platser, enkelsäng en. Spjälsängar räknas inte.</p>
 <p><b>Eget sovrum per par.</b> Ja betyder att varje par får ett eget rum och att barnen får plats i de andra.</p>
-<p><b>Värme.</b> Medelvärden för 2017 till 2026 från <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a>. Det är beräknat väder, inte en mätstation. För Loire, Baskien och Kanada gäller det området, inte exakt huset.</p>
+<p><b>Värme.</b> Medelvärden för 2017 till 2026 från <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a>. Det är beräknat väder, inte en mätstation. För Loire, Baskien, Gerês och Kanada gäller det området, inte exakt huset.</p>
 <p><b>Flyg.</b> Google Flights, Arlanda tur och retur för fyra vuxna. Tolv platser i samma bokning kan bli dyrare.</p>
-<p><b>Hyrbil.</b> Kayak den 27 december 2026, sju dagar från flygplatsen, en bil per familj. Vi tar mittenpriset av de tre billigaste i klassen Kompakt eller större och lägger på 1 000 kr för försäkring utan självrisk, som är vår gissning. Barnstol och ung förare ingår inte.</p>
+<p><b>Hyrbil.</b> Kayak den 27 december 2026, sju dagar från flygplatsen, en bil per familj. Vi tar mittenpriset av de tre billigaste i klassen Kompakt eller större och lägger på 1 000 kr för försäkring utan självrisk, som är vår gissning. Barnstol och ung förare ingår inte. För Lissabon och Porto vecka 28 var de flesta kompaktbilar slut, så där har vi räknat upp priset på småbilar.</p>
 <p><b>Bränsle och vägtull.</b> Vår uppskattning från körsträckan till huset och hem, plus 300 km utflykter.</p>
 <p><b>Mat och aktiviteter.</b> Utgår från 14 000 kr för mat och 4 500 kr för aktiviteter i Frankrike, och räknas om till varje lands prisnivå. Det räcker ungefär till att laga hälften av middagarna själva. Väskor är 2 500 kr överallt.</p>
 <p><b>Betyg: restauranger.</b> Google Maps, fågelvägen från Airbnbs ungefärliga läge. 5 kräver minst 15 ställen inom en kilometer med minst 4,3 i betyg och 50 omdömen, 4 kräver fem.</p>
-<p><b>Betyg: sjö, hav eller pool.</b> 5 är badplats inom 1,5 km, eller egen pool och högst 6 km till badplats. 4 är egen pool med längre väg. 3 är delad pool och högst 6 km till badplats, 2 är delad pool och längre. 1 är ingen pool och mer än 1,5 km till badplats, som i Pieve di Cadore och Mont-Tremblant.</p>
+<p><b>Betyg: sjö, hav eller pool.</b> 5 är badplats inom 1,5 km, eller egen pool och högst 6 km till badplats. 4 är egen pool med längre väg. 3 är delad pool och högst 6 km till badplats, 2 är delad pool och längre. 1 är ingen pool och mer än 1,5 km till badplats, som i Pieve di Cadore, Mont-Tremblant och Golden.</p>
 <p><b>Betyg: bergsvandring.</b> Bilväg till en bra start: 5 är högst 10 minuter, 4 högst 20, 3 högst 35, 2 högst en timme och 1 längre.</p>
 <p><b>Betyg: flygplats.</b> 5 är högst 45 minuter med bil, 4 högst 75, 3 högst 100, 2 högst 150 och 1 längre. Utan köer.</p>
+<p><b>Canyoning.</b> Arrangörer på Google Maps med betyg i december 2026. Avstånd i kilometer är fågelvägen. Fråga om åldersgräns, som ofta är 8 till 12 år.</p>
 <p><b>Betyg: vandring.</b> Vår egen bedömning av området, inte uppmätt.</p>
-<p><b>Snittbetyg.</b> Medelvärdet av alla sex, där gästernas betyg på Airbnb väger lika mycket som de andra.</p>
+<p><b>Snittbetyg.</b> Medelvärdet av alla sex, där gästernas betyg på Airbnb väger lika mycket som de andra. La Villa har inga omdömen än, så där räknas fem.</p>
 <p><b>Trängsel.</b> Vår bedömning utifrån skolloven <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31952?lang=fr">i Frankrike</a> och <a href="https://www.kmk.org/service/ferienregelung/ferienkalender.html">i Tyskland</a>. Ökningen i Frankrike kommer från <a href="https://www.atout-france.fr/sites/default/files/imce/atout-france_saison_estivale_chiffres_cles_2023_v3008.pdf">Atout France 2023</a>, och gäller hela landet, inte enskilda orter.</p>
 <p><b>Prisnivåer.</b> <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table">Eurostat 2024</a>, för Kanada OECD 2024, omräknat så att Sverige är utgångspunkten.</p>
 <p><b>Bilder och kartor.</b> Husbilderna hämtas från Airbnb. Ortsbilderna kommer från Wikimedia Commons, med fotograf vid varje bild. Kartunderlaget är Natural Earth.</p>
 </div></div></section>
-<script src="data.js?v=5"></script><script src="app.js?v=5"></script></body></html>
+<script src="data.js?v=6"></script><script src="app.js?v=6"></script></body></html>
