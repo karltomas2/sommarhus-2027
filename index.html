@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sommarhus 2027</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#123b33">
+<meta name="description" content="22 hus för tre familjer. Dra i reglagen och se vilka som passar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123b33'/%3E%3Cpath d='M4 25 13 9l5 8 3-4 7 12z' fill='%23ffc629'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topp">
+ <h1>Var ska vi bo i sommar?</h1>
+ <fieldset class="vecka" id="vecka"><legend class="dold">Vilken vecka</legend>
+  <button data-w="x">Valfri vecka</button><button data-w="26">28 juni–5 juli</button><button data-w="28">Vecka 28</button></fieldset>
+ <button class="dela" id="dela">Dela mina val</button>
+</header>
+<div id="fran" class="fran" hidden></div>
+<div class="yta">
+ <aside class="panel" id="panel" aria-label="Reglage">
+  <div class="phuvud"><div class="flikar" role="tablist" id="flikar">
+   <button role="tab" id="f-krav" aria-controls="t-krav">Krav</button><button role="tab" id="f-vikt" aria-controls="t-vikt">Viktigt för oss</button><button role="tab" id="f-budget" aria-controls="t-budget">Budget</button></div>
+   <button class="stang" id="pstang" aria-label="Stäng reglagen">×</button></div>
+  <div role="tabpanel" id="t-krav" aria-labelledby="f-krav"><p class="hj">Varje prick är ett hus. Dra tills bara de ni vill ha är kvar.</p><div id="krav"></div>
+   <h3>Måste finnas</h3><div class="val" id="kryss"></div><h3>Länder</h3><div class="val" id="lander"></div></div>
+  <div role="tabpanel" id="t-vikt" aria-labelledby="f-vikt" hidden><p class="hj">Dra upp det ni bryr er om. Då räknas procenten om och listan sorteras efter vad som passar er bäst.</p><div id="vikter"></div></div>
+  <div role="tabpanel" id="t-budget" aria-labelledby="f-budget" hidden><p class="hj">Totalpriset räknas per familj. Ändra det ni själva styr över.</p><div id="budget"></div>
+   <p class="hj">Boende, flyg och hyrbil kommer från sökningarna. Bränsle och vägtull är satta till 1 500 kr.</p></div>
+  <div class="pfot"><button id="nolla">Nollställ</button><button id="visa" class="stark"></button></div>
+ </aside>
+ <main>
+  <section class="kartyta" aria-label="Karta"><div id="karta"></div><p class="antal" id="antal" aria-live="polite"></p><button id="kanada" class="kanada"></button></section>
+  <div class="rad"><button id="oppna" class="stark oppna">Reglage</button>
+   <label>Sortera <select id="sort"><option value="pass">Passar oss bäst</option><option value="pris">Lägst pris</option><option value="rate">Högst Airbnb-betyg</option><option value="sval">Svalast</option><option value="flyg">Kortast bilresa</option></select></label>
+   <button id="barafav" aria-pressed="false">Bara favoriter</button></div>
+  <div id="tips"></div>
+  <div id="lista"></div>
+ </main>
+</div>
+<section class="lander"><h2>Länderna i korthet</h2><div id="land"></div></section>
+<section class="om"><h2>Så är siffrorna framtagna</h2><div class="spalt">
+<p><b>Priser och lediga veckor</b> lästes på Airbnb och Google Flights 24 till 26 december 2026. De ändras, så kontrollera innan ni bokar. Att ett hus inte går att boka en vecka kan bero på att det är upptaget eller att det bara hyrs ut lördag till lördag.</p>
+<p><b>Totalpriset</b> är per familj på fyra: en tredjedel av huset, flyg från Arlanda för fyra vuxna, väskor, en hyrbil per familj, mat och aktiviteter. Hyrbilen är vår uppskattning.</p>
+<p><b>Procenten</b> räknar ihop det ni dragit upp under Viktigt för oss. Billigast och svalast får högst poäng på sina skalor.</p>
+<p><b>Betygen 1 till 5</b> är våra egna. Badet får 5 när en badplats ligger inom 1,5 km, eller när huset har pool och högst 6 km till badplats. Bergsvandring är bilvägen till en bra start.</p>
+<p><b>Restauranger</b> är räknade i Google Maps, fågelvägen från Airbnbs ungefärliga läge. I städer kan det finnas fler.</p>
+<p><b>Värmen</b> är medelvärden för 2017 till 2026 från <a href="https://open-meteo.com/">Open-Meteo</a>. För Loire, Baskien och Kanada gäller de området, inte exakt huset.</p>
+<p><b>Aktiviteter för barn.</b> De flesta höghöjdsbanor, forsränning och canyoning går bra från ungefär 8 år. De tuffaste turerna kräver ofta 12 år eller 1,40 m.</p>
+<p><b>Bilderna</b> på husen hämtas från Airbnb. Ortsbilderna kommer från Wikimedia Commons, med fotograf angiven vid varje bild.</p>
+</div></section>
+<div class="tray" id="tray" hidden></div>
+<dialog id="hus" aria-label="Om huset"></dialog><dialog id="jmf" aria-label="Jämförelse"></dialog>
+<div id="besked" role="status"></div>
+<script src="vendor/leaflet.js"></script><script src="karta.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
