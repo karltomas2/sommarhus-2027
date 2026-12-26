@@ -1,14 +1,15 @@
 'use strict';
 const $=i=>document.getElementById(i),kr=v=>Math.round(v).toLocaleString('sv-SE').replace(/\s/g,'\u00a0')+'\u00a0kr',e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LO=['Frankrike','Italien','Österrike','Spanien','Portugal','Kanada'].filter(c=>D.some(d=>d.co===c));
-/* Prisnivå: restaurang och hotell, matvaror (Eurostat 2024) */
-const PL={Frankrike:[110,111.5],Italien:[106.9,104],Österrike:[110,110.9],Portugal:[75.5,100.6]},SE=[116.7,106.7];
-const MAT=14000,AKT=4500,BAG=2500,FUEL=1500,MAX=70000,WS=['26','28'],MON={'06':'juni','07':'juli'},FOTO='?im_w=';
-const parts=(d,w)=>[['Boende',d.ve[w].house/3,'#0b7f8c'],['Flyg och väskor',d.ve[w].fly+BAG,'#d2361f'],['Bil',d.car+FUEL,'#e39a2d'],['Mat',MAT,'#3a9a6b'],['Aktiviteter',AKT,'#8a6fc0']];
+/* Prisnivå: restaurang och hotell, matvaror (Eurostat, Kanada från OECD, 2024) */
+const PL={Frankrike:[110,111.5],Italien:[106.9,104],Österrike:[110,110.9],Portugal:[75.5,100.6],Spanien:[83.9,94.6],Kanada:[119,126]},SE=[116.7,106.7];
+const BAG=2500,MAX=70000,WS=['26','28'],MON={'06':'juni','07':'juli'},FOTO='?im_w=';
+const parts=(d,w)=>[['Boende',d.ve[w].house/3,'#0b7f8c'],['Flyg och väskor',d.ve[w].fly+BAG,'#d2361f'],['Hyrbil',d.ve[w].bil,'#e39a2d'],['Bränsle och vägtull',d.fuel,'#a8743a'],['Mat',d.mat,'#3a9a6b'],['Aktiviteter',d.akt,'#8a6fc0']];
 const tot=(d,w)=>d.ve[w]?parts(d,w).reduce((a,p)=>a+p[1],0):null,har=d=>WS.filter(w=>d.ve[w]),lagst=d=>Math.min(...har(d).map(w=>tot(d,w))),varm=d=>Math.min(...har(d).map(w=>d.ve[w].te.mx));
 const dag=x=>+x.slice(8)+' '+MON[x.slice(5,7)],per=v=>v.d[0].slice(5,7)===v.d[1].slice(5,7)?+v.d[0].slice(8)+'–'+dag(v.d[1]):dag(v.d[0])+'–'+dag(v.d[1]);
 const vecka=(d,w)=>w==='26'?'28 juni–5 juli':'Vecka 28, '+(d.ve[w]?per(d.ve[w]):'12–19 juli');
 const betyg=d=>[...d.om,['Airbnb-gästerna',parseFloat(d.rate.replace(',','.')),`${d.revs} omdömen${d.revs<15?', alltså få':''}`]],snitt=d=>betyg(d).reduce((a,o)=>a+o[1],0)/6;
+const fl=c=>`<i class="fl ${{Frankrike:'fr',Italien:'it',Österrike:'at',Spanien:'es',Portugal:'pt',Kanada:'ca'}[c]}" aria-hidden="true"></i>`;
 const pr=v=>`<span class="pr" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i style="--f:${Math.max(0,Math.min(1,v-i))*100}%"></i>`).join('')}</span>`;
 let so='land';try{const s=localStorage.getItem('sommarhus-sort');if(['land','snitt','tot','sval','akt'].includes(s))so=s}catch(x){}
 
@@ -16,8 +17,8 @@ const karta=(d,m)=>`<div class="map ${m}">${d.xy?`<svg viewBox="0 0 400 ${KH}" r
 const skillnad=d=>{if(har(d).length<2)return `Går bara att boka ${d.ve[26]?'28 juni–5 juli':'vecka 28'}.`;const x=Math.round(tot(d,'28')-tot(d,'26'));return Math.abs(x)<100?'Båda veckorna går att boka, till samma pris.':`Båda veckorna går att boka. Vecka 28 är ${kr(Math.abs(x))} ${x>0?'dyrare':'billigare'} per familj.`};
 const olika=(d,f)=>{const h=har(d),t=h.map(w=>f(d.ve[w]));return new Set(t).size===1?`<p>${t[0]}</p>`:h.map((w,i)=>`<p><b>${per(d.ve[w])}:</b> ${t[i]}</p>`).join('')};
 const card=d=>{const h=har(d),P=h.map(w=>parts(d,w)),topp=Math.max(MAX,...h.map(w=>tot(d,w)));
-return `<article id="h-${d.k}"><div class="vm"><img class="stor" src="${d.pics[0]}${FOTO}960" alt="Airbnb-foto av huset i ${e(d.place)}" loading="lazy" referrerpolicy="no-referrer"><div class="tum">${d.pics.map((u,i)=>`<button data-foto="${u}" aria-label="Visa bild ${i+1}" aria-pressed="${!i}"><img src="${u}${FOTO}240" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}</div>${karta(d,'')}</div>
-<div class="body"><h3>${e(d.place)}</h3><p class="ti">${e(d.co)}. ${e(d.title)}</p><p class="bad">${/^Ingen/.test(d.om[2][2])?'Ingen pool':/^Delad/.test(d.om[2][2])?'Delad pool':'Egen pool'}, bad i ${{hav:'havet',sjö:'sjö',flod:'flod'}[d.bad[0]]} ${d.bad[1]} km bort</p>
+return `<article id="h-${d.k}" data-co="${d.co}"><div class="vm"><img class="stor" src="${d.pics[0]}${FOTO}960" alt="Airbnb-foto av huset i ${e(d.place)}" loading="lazy" referrerpolicy="no-referrer"><div class="tum">${d.pics.map((u,i)=>`<button data-foto="${u}" aria-label="Visa bild ${i+1}" aria-pressed="${!i}"><img src="${u}${FOTO}240" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}</div>${karta(d,'')}</div>
+<div class="body"><h3>${e(d.place)}</h3><p class="ti">${fl(d.co)}${e(d.co)}. ${e(d.title)}</p><p class="bad">${/^Ingen/.test(d.om[2][2])?'Ingen pool':/^Delad/.test(d.om[2][2])?'Delad pool':'Egen pool'}, bad i ${{hav:'havet',sjö:'sjö',flod:'flod'}[d.bad[0]]} ${d.bad[1]} km bort</p>
 <div class="v2">${WS.map(w=>{const t=tot(d,w);return `<div><small>${vecka(d,w)}</small>${t==null?'<strong class="no">Går inte att boka</strong>':`<strong class="${t>MAX?'hot':''}">${kr(t)}</strong><span>per familj, ${kr(Math.abs(MAX-t))} ${t>MAX?'över':'under'} budget</span>`}</div>`}).join('')}</div><p class="sk">${skillnad(d)}</p>
 ${h.some(w=>d.ve[w].byte)?`<p class="nej"><b>Inte direktflyg.</b> Flyget till ${e(d.city)} har ett byte. ${e(d.ve[h.find(w=>d.ve[w].byte)].byte)}</p>`:''}${d.box?`<p class="nej"><b>${e(d.box[0])}</b> ${e(d.box[1])}</p>`:''}${h.some(w=>!d.ve[w].avb)?`<p class="nej"><b>Ingen fri avbokning${h.every(w=>!d.ve[w].avb)?'':' '+h.filter(w=>!d.ve[w].avb).map(w=>per(d.ve[w])).join(' och ')}.</b> Läs villkoren på Airbnb innan ni bokar.</p>`:''}
 <div class="ort"><figure><img src="${d.ort.img}" alt="${e(d.ort.cap)}" loading="lazy"><figcaption>${e(d.ort.cap)}. <a href="${e(d.ort.src)}">${e(d.ort.cred)}</a></figcaption></figure><p>${e(d.ort.txt)}</p></div>
@@ -28,7 +29,7 @@ ${h.some(w=>d.ve[w].byte)?`<p class="nej"><b>Inte direktflyg.</b> Flyget till ${
 <p class="w"><b>Tänk på:</b> ${e(d.watch)}</p>
 <div class="ln">${h.map(w=>`<a target="_blank" rel="noopener" href="https://www.airbnb.se/rooms/${d.id}?check_in=${d.ve[w].d[0]}&amp;check_out=${d.ve[w].d[1]}&amp;adults=12">Airbnb ${per(d.ve[w])}</a>`).join('')}${h.map(w=>`<a target="_blank" rel="noopener" href="https://www.google.com/travel/flights?q=${encodeURIComponent('Flights from ARN to '+d.ap+' on '+d.ve[w].d[0]+' through '+d.ve[w].d[1]+' for 4 adults')}&amp;curr=SEK&amp;hl=sv">Flyg ${per(d.ve[w])}</a>`).join('')}</div>${karta(d,'m')}</div></article>`};
 
-/* Folkmängd: [28 juni–5 juli, vecka 28, förklaring], nivå 1 lugnt till 5 fullt */
+/* Trängsel: [28 juni–5 juli, vecka 28, förklaring], nivå 1 lugnt till 5 fullt */
 const FOLK={
 Frankrike:[2,4,'Störst skillnad av alla länder. Skollovet börjar 3 juli, så den tidiga veckan är nästan helt före lovet. 2023 hade hela landet 65 till 80 % fler vistelser per vecka när lovet väl kommit i gång. Tydligast vid Rivieran, i Ardèche och på Atlantkusten. I Alperna märks det mest vid badsjöar och liftar. Nationaldagen 14 juli ger extra mycket folk.'],
 Italien:[3,4,'Liten skillnad. Skolorna slutar redan i juni och toppen kommer i augusti. Gardasjön är välbesökt båda veckorna, medan Dolomiterna fylls på allt mer under juli.'],
@@ -36,17 +37,16 @@ Italien:[3,4,'Liten skillnad. Skolorna slutar redan i juni och toppen kommer i a
 Spanien:[3,4,'Skolorna slutar i juni och toppen är i augusti. Stranden i Getaria är liten och fylls soliga helger. Huset går bara att boka den tidiga veckan.'],
 Portugal:[2,3,'Lugnast av länderna. Dourodalen har få badgäster jämfört med kusten, och det blir mest folk i augusti. Huset går bara att boka den tidiga veckan.'],
 Kanada:[3,4,'Högsäsong i Tremblant hela juli. Mest folk blir det oftast de två sista veckorna, när byggbranschen i Québec har semester. Huset går bara att boka vecka 28.']},FN=['','Lugnt','Ganska lugnt','Lagom','Mycket folk','Fullt'];
-const folk=c=>{const f=FOLK[c];return `<div><h3>Folkmängd</h3><dl class="folk">${[['28 juni–5 juli',f[0]],['Vecka 28',f[1]]].map(x=>`<div><dt>${x[0]}</dt><dd>${pr(x[1])}<b>${FN[x[1]]}</b></dd></div>`).join('')}</dl><p>${e(f[2])}</p></div>`};
+const folk=c=>{const f=FOLK[c];return `<div><h3>Trängsel</h3><dl class="folk">${[['28 juni–5 juli',f[0]],['Vecka 28',f[1]]].map(x=>`<div><dt>${x[0]}</dt><dd>${pr(x[1])}<b>${FN[x[1]]}</b></dd></div>`).join('')}</dl><p>${e(f[2])}</p></div>`};
 const pct=(v,s)=>{const p=Math.round((v/s-1)*100);return p?`${Math.abs(p)} % ${p<0?'billigare':'dyrare'} än i Sverige`:'som i Sverige'},ul=a=>`<ul>${a.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`;
-const draw=()=>{for(const b of $('so').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.so===so);$('hopp').hidden=so!=='land';
+const draw=()=>{for(const b of $('so').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.so===so);
 const cmp={tot:(a,b)=>lagst(a)-lagst(b),sval:(a,b)=>varm(a)-varm(b),akt:(a,b)=>b.acts.length-a.acts.length||snitt(b)-snitt(a)}[so]||((a,b)=>snitt(b)-snitt(a)||lagst(a)-lagst(b));
 $('list').innerHTML=so!=='land'?`<section><div class="land"><div class="in"><h2>${{snitt:'Högst betyg först',tot:'Lägst pris först',sval:'Svalast först',akt:'Flest aktiviteter först'}[so]}</h2><p>Alla länder tillsammans.${so==='tot'?' Sorterat på den billigaste av de två veckorna.':so==='snitt'?' Snittet av våra fem betyg och gästernas på Airbnb.':''}</p></div></div><div class="kort"><div class="in">${[...D].sort(cmp).map(card).join('')}</div></div></section>`:
-LO.map(c=>{const f=D.filter(d=>d.co===c).sort(cmp),p=f.flatMap(d=>har(d).map(w=>tot(d,w))),l=L[c],a=Math.min(...p),b=Math.max(...p);return `<section id="l-${c}"><div class="land"><div class="in"><h2>${c}</h2><div class="lg"><div><h3>Fördelar</h3>${ul(l.plus)}</div><div><h3>Nackdelar</h3>${ul(l.minus)}</div><div><h3>Prisläge</h3><p>${e(l.pris)}</p><p style="margin-top:8px"><b>${a===b?kr(a):kr(a)+' till '+kr(b)}</b> per familj för ${f.length>1?'husen':'huset'} här.</p>${PL[c]?`<p style="margin-top:8px">Restaurang och hotell: ${pct(PL[c][0],SE[0])}. Matvaror: ${pct(PL[c][1],SE[1])}.</p>`:''}</div>${folk(c)}</div></div></div><div class="kort"><div class="in">${f.map(card).join('')}</div></div></section>`}).join('');
+LO.map(c=>{const f=D.filter(d=>d.co===c).sort(cmp),p=f.flatMap(d=>har(d).map(w=>tot(d,w))),l=L[c],a=Math.min(...p),b=Math.max(...p);return `<section id="l-${c}"><div class="land"><div class="in" data-co="${c}"><h2>${c}</h2><div class="lg"><div><h3>Fördelar</h3>${ul(l.plus)}</div><div><h3>Nackdelar</h3>${ul(l.minus)}</div><div><h3>Prisläge</h3><p>${e(l.pris)}</p><p style="margin-top:8px"><b>${a===b?kr(a):kr(a)+' till '+kr(b)}</b> per familj för ${f.length>1?'husen':'huset'} här.</p>${PL[c]?`<p style="margin-top:8px">Vi räknar med ${kr(f[0].mat)} för mat och ${kr(f[0].akt)} för aktiviteter per familj.</p><p style="margin-top:8px">Restaurang och hotell: ${pct(PL[c][0],SE[0])}. Matvaror: ${pct(PL[c][1],SE[1])}.</p>`:''}</div>${folk(c)}</div></div></div><div class="kort"><div class="in">${f.map(card).join('')}</div></div></section>`}).join('');
 try{localStorage.setItem('sommarhus-sort',so)}catch(x){}};
 const go=k=>$('h-'+k).scrollIntoView();
 
 $('kartan').innerHTML=KARTA;$('kartan').hidden=false;
-$('hopp').innerHTML=LO.map(c=>`<a href="#l-${c}">${c} ${D.filter(d=>d.co===c).length}</a>`).join('');
 $('big').setAttribute('viewBox',`0 0 400 ${KH}`);
 $('big').innerHTML=`<use href="#karta" width="400" height="${KH}"/>${B.map(l=>l.l?`<line x1="${l.l[0]}" y1="${l.l[1]}" x2="${l.l[2]}" y2="${l.l[3]}"/>`:'').join('')}${B.map(l=>`<a href="#h-${l.k.slice(1)}" data-go="${l.k.slice(1)}" tabindex="-1"><text class="l" x="${l.x}" y="${l.y}">${e(l.t)}</text></a>`).join('')}${D.filter(d=>d.p).map(d=>`<a href="#h-${d.k}" data-go="${d.k}" tabindex="-1"><title>${e(d.place)}, från ${kr(lagst(d))} per familj</title><circle class="d" cx="${d.p[0]}" cy="${d.p[1]}" style="fill:var(--hot)"/></a>`).join('')}`;
 $('big').onclick=v=>{const a=v.target.closest('[data-go]');v.preventDefault();$('val').innerHTML='';
@@ -57,5 +57,14 @@ $('val').onclick=v=>{const a=v.target.closest('[data-go]');if(a)go(a.dataset.go)
 $('list').onclick=v=>{const f=v.target.closest('[data-foto]'),a=v.target.closest('[data-go]');
  if(f){const m=f.closest('.vm');m.querySelector('.stor').src=f.dataset.foto+FOTO+960;for(const b of m.querySelectorAll('[data-foto]'))b.setAttribute('aria-pressed',b===f)}
  else if(a){v.preventDefault();go(a.dataset.go)}};
-$('so').onclick=v=>{const b=v.target.closest('button');if(b){so=b.dataset.so;draw();if(document.querySelector('.rad').getBoundingClientRect().top<=0)$('list').scrollIntoView()}};
-draw();if(location.hash.length>1)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+$('so').onclick=v=>{const b=v.target.closest('button');if(b){so=b.dataset.so;draw();if(document.querySelector('.rad').getBoundingClientRect().top<=0)$('list').scrollIntoView();folj()}};
+/* Var är jag? Följer med i vänsterkanten, på mobil i sorteringsraden */
+$('var').innerHTML=LO.map(c=>`<button data-land="${c}">${fl(c)}<span>${c}<small></small></span></button>`).join('');
+const plats=()=>{const y=innerHeight*.4,l=$('list').getBoundingClientRect(),inne=l.top<y&&l.bottom>y;$('var').classList.toggle('pa',inne);$('har').hidden=!inne;if(!inne)return;
+ let nu=null;for(const x of $('list').querySelectorAll('[data-co]')){if(x.getBoundingClientRect().top>y)break;nu=x}if(!nu)return;
+ const c=nu.dataset.co,alla=[...$('list').querySelectorAll('article')],lag=so==='land'?alla.filter(a=>a.dataset.co===c):alla,i=lag.indexOf(nu)+1,t=i?`${i} av ${lag.length}`:`${lag.length} hus`;
+ for(const b of $('var').children){const v=b.dataset.land===c;b.toggleAttribute('aria-current',v);b.querySelector('small').textContent=v?t:''}
+ const m=`${fl(c)}<b>${c}</b> ${t}`;if($('har').innerHTML!==m)$('har').innerHTML=m};
+let vantar=0;const folj=()=>{if(!vantar)vantar=requestAnimationFrame(()=>{vantar=0;plats()})};addEventListener('scroll',folj,{passive:true});addEventListener('resize',folj);
+$('var').onclick=v=>{const b=v.target.closest('button');if(!b)return;if(so!=='land'){so='land';draw()}document.getElementById('l-'+b.dataset.land).scrollIntoView();folj()};
+draw();plats();if(location.hash.length>1)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
