@@ -6,7 +6,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2335a9b5'/%3E%3Cpath d='M4 17 16 6l12 11z' fill='%23d2361f'/%3E%3Cpath d='M8 17h16v9H8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=6"></head><body><div id="kartan" hidden></div>
+<link rel="stylesheet" href="style.css?v=7"></head><body><div id="kartan" hidden></div>
 <header><svg viewBox="0 -230 1200 630" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration av berg, en sjö med kanot och ett hus med pool">
 <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8e2"/><stop offset="1" stop-color="#fbe3c4"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35a9b5"/><stop offset="1" stop-color="#0b4a55"/></linearGradient></defs>
 <path fill="url(#s)" d="M0 -230h1200v630H0z"/><circle cx="1040" cy="-40" r="46" fill="#fff4d6"/>
@@ -19,6 +19,8 @@
 <path fill="#2c7f5b" d="M740 400c40-60 150-100 460-104v104z"/><path fill="#fff" d="M940 238h170v86H940z"/><path fill="#cfe0dd" d="M1060 238h50v86h-50z"/><path fill="#d2361f" d="M922 242l58-46h112l36 46z"/><path fill="#0b4a55" d="M962 258h26v28h-26zM1006 258h26v28h-26zM1072 270h26v54h-26z"/>
 <path fill="#fbe3c4" d="M850 342h226l24 40H826z"/><path fill="#5fd0dc" d="M864 348h200l16 26H846z"/><path fill="#14523f" d="M1150 330c-22-50-20-110 2-156 22 46 26 106 6 156z"/>
 </svg><div class="hero"><div class="in"><h1>36 hus för sommaren 2027</h1><p>För tre familjer, med pris för både 28 juni–5 juli och vecka 28.</p></div></div></header>
+<section class="band zone" id="favoriter"><div class="in"><div class="kh"><h2>Familjernas favoriter</h2><p id="lage">Varje familj kan välja upp till sju hus.</p></div><div id="popu" aria-live="polite"></div><div id="mina"></div></div></section>
+<dialog id="kod" aria-labelledby="kodh"><form method="dialog"><h2 id="kodh">Skriv er familjs kod</h2><p>Tre siffror. Den sparas på den här enheten, så ni behöver bara skriva den en gång.</p><input id="kodi" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" autocomplete="off" required aria-label="Familjens kod" aria-describedby="kodf"><p id="kodf" class="hot" role="alert"></p><div class="ln"><button class="t pri" value="ok">Fortsätt</button><button class="t" type="button" id="kodx">Avbryt</button></div></form></dialog>
 <section class="band"><div class="in"><div class="kh"><h2>Alla hus på kartan</h2><p>Klicka på ett hus för att hoppa till det. De tre husen i Kanada ligger utanför kartan.</p></div><div id="topp" class="flr" role="group" aria-label="Hoppa till land"></div><svg id="big" role="img" aria-label="Karta över Syd- och Västeuropa med husen. Samma hus finns i listan längre ner."></svg><div id="val" aria-live="polite"></div></div></section>
 <nav class="rad" aria-label="Sortera och hoppa"><div class="in"><fieldset id="so"><legend>Sortera</legend><button class="t" data-so="land">Per land</button><button class="t" data-so="snitt">Högst betyg</button><button class="t" data-so="tot">Lägst pris</button><button class="t" data-so="sval">Svalast</button><button class="t" data-so="akt">Flest aktiviteter</button></fieldset><div id="har" class="flr"></div></div></nav>
 <nav id="var" aria-label="Länder"></nav>
@@ -47,7 +49,8 @@
 <p><b>Betyg: vandring.</b> Vår egen bedömning av området, inte uppmätt.</p>
 <p><b>Snittbetyg.</b> Medelvärdet av alla sex, där gästernas betyg på Airbnb väger lika mycket som de andra. La Villa har inga omdömen än, så där räknas fem.</p>
 <p><b>Trängsel.</b> Vår bedömning utifrån skolloven <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31952?lang=fr">i Frankrike</a> och <a href="https://www.kmk.org/service/ferienregelung/ferienkalender.html">i Tyskland</a>. Ökningen i Frankrike kommer från <a href="https://www.atout-france.fr/sites/default/files/imce/atout-france_saison_estivale_chiffres_cles_2023_v3008.pdf">Atout France 2023</a>, och gäller hela landet, inte enskilda orter.</p>
+<p><b>Favoriter.</b> Varje familj väljer upp till sju hus. Listan sorteras på antal familjer, och vid lika många hamnar huset med högst snittbetyg först.</p>
 <p><b>Prisnivåer.</b> <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table">Eurostat 2024</a>, för Kanada OECD 2024, omräknat så att Sverige är utgångspunkten.</p>
 <p><b>Bilder och kartor.</b> Husbilderna hämtas från Airbnb. Ortsbilderna kommer från Wikimedia Commons, med fotograf vid varje bild. Kartunderlaget är Natural Earth.</p>
 </div></div></section>
-<script src="data.js?v=6"></script><script src="app.js?v=6"></script></body></html>
+<script src="data.js?v=7"></script><script src="app.js?v=7"></script></body></html>
