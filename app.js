@@ -17,7 +17,7 @@ const karta=(d,m)=>`<div class="map ${m}">${d.xy?`<svg viewBox="0 0 400 ${KH}" r
 const skillnad=d=>{if(har(d).length<2)return `Går bara att boka ${d.ve[26]?'28 juni–5 juli':'vecka 28'}.`;const x=Math.round(tot(d,'28')-tot(d,'26'));return Math.abs(x)<100?'Båda veckorna går att boka, till samma pris.':`Båda veckorna går att boka. Vecka 28 är ${kr(Math.abs(x))} ${x>0?'dyrare':'billigare'} per familj.`};
 const olika=(d,f)=>{const h=har(d),t=h.map(w=>f(d.ve[w]));return new Set(t).size===1?`<p>${t[0]}</p>`:h.map((w,i)=>`<p><b>${per(d.ve[w])}:</b> ${t[i]}</p>`).join('')};
 /* Favoriter. Rösterna ligger i Supabase och nås bara genom en funktion som kontrollerar familjens kod. */
-const API='https://wrrvnwoegaqrzujkmxug.supabase.co/functions/v1/sommarhus',MAXF=7,hj=p=>`<svg class="hj${p?' p':''}" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.500C5 15 2 11.500 2 7.500 2 4.400 4.400 2 7.300 2 9.200 2 11 3 12 4.700 13 3 14.800 2 16.700 2 19.600 2 22 4.400 22 7.500c0 4-3 7.500-10 13z"/></svg>`;
+const API='https://wrrvnwoegaqrzujkmxug.supabase.co/functions/v1/sommarhus',hj=p=>`<svg class="hj${p?' p':''}" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.500C5 15 2 11.500 2 7.500 2 4.400 4.400 2 7.300 2 9.200 2 11 3 12 4.700 13 3 14.800 2 16.700 2 19.600 2 22 4.400 22 7.500c0 4-3 7.500-10 13z"/></svg>`;
 let R=null,allaR=false,kod=(document.cookie.match(/(?:^|; )sommarhus-kod=(\d{3})(?:;|$)/)||[])[1]||null;
 const kaka=k=>{kod=k;document.cookie=`sommarhus-kod=${k||''}; path=/sommarhus-2027/; max-age=${k?31536000:0}; samesite=strict; secure`};
 const min=k=>!!R?.mina?.includes(k),rost=k=>R?.alla.find(x=>x.hus===k);
@@ -57,11 +57,11 @@ try{localStorage.setItem('sommarhus-sort',so)}catch(x){}};
 const visa=()=>{const h=document.documentElement,y0=$('list').getBoundingClientRect().top,ned=$('favoriter').getBoundingClientRect().bottom<0;h.style.overflowAnchor='none';
  const L1=R?R.alla.map(r=>[r,D.find(d=>d.k===r.hus)]).filter(x=>x[1]).sort((a,b)=>b[0].n-a[0].n||snitt(b[1])-snitt(a[1])):[];
  $('popu').innerHTML=!R?'<p class="tomt">Rösterna går inte att hämta just nu. Ladda om sidan om en stund.</p>':!L1.length?'<p class="tomt">Ingen har röstat än. Tryck på ”Välj som favorit” vid ett hus, så hamnar det här.</p>':`<ol>${(allaR?L1:L1.slice(0,6)).map(([r,d])=>`<li><a href="#h-${d.k}" data-go="${d.k}"><img src="${d.pics[0]}${FOTO}240" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="tx"><b>${e(d.place)}</b>${fl(d.co)}från ${kr(lagst(d))} per familj<span class="rs">${Array.from({length:R.familjer},(_,i)=>hj(i<r.n)).join('')}<i>${r.vilka?e(r.vilka.join(', ')):antal(r.n)}</i></span></span></a></li>`).join('')}</ol>${L1.length>6?`<button class="t" data-alla>${allaR?'Visa bara de sex främsta':`Visa alla ${L1.length}`}</button>`:''}`;
- $('mina').innerHTML=!R?'':R.mina?`<p>${e(R.familj)} har valt ${R.mina.length} av ${MAXF}</p>${R.mina.map(k=>{const d=D.find(x=>x.k===k),n=d?d.place:'Borttaget hus';return `<span class="en">${d?`<a href="#h-${k}" data-go="${k}">${e(n)}</a>`:e(n)}<button data-bort="${k}" aria-label="Ta bort ${e(n)} från favoriterna">×</button></span>`}).join('')}<button class="t" data-byt>Byt familj</button>`:'<button class="t" data-in>Visa vår familjs val</button>';
+ $('mina').innerHTML=!R?'':R.mina?`<p>${e(R.familj)} har valt ${R.mina.length} hus</p>${R.mina.map(k=>{const d=D.find(x=>x.k===k),n=d?d.place:'Borttaget hus';return `<span class="en">${d?`<a href="#h-${k}" data-go="${k}">${e(n)}</a>`:e(n)}<button data-bort="${k}" aria-label="Ta bort ${e(n)} från favoriterna">×</button></span>`}).join('')}<button class="t" data-byt>Byt familj</button>`:'<button class="t" data-in>Visa vår familjs val</button>';
  for(const x of $('list').querySelectorAll('[data-hus]'))x.innerHTML=favo(x.dataset.hus);
  for(const x of $('list').querySelectorAll('[data-ko]'))if(!x.contains(document.activeElement))x.innerHTML=komm(x.dataset.ko);
  if(ned)scrollBy({top:$('list').getBoundingClientRect().top-y0,behavior:'instant'});requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.overflowAnchor=''))};
-const FEL={kod:'Koden stämmer inte.',vanta:'För många felaktiga försök. Vänta en timme och prova igen.',max:'Ni har redan sju favoriter. Ta bort en först.',nat:'Det gick inte att spara. Kontrollera uppkopplingen och försök igen.'};
+const FEL={kod:'Koden stämmer inte.',vanta:'För många felaktiga försök. Vänta en timme och prova igen.',nat:'Det gick inte att spara. Kontrollera uppkopplingen och försök igen.'};
 /* Svar: null när det gick bra, annars nyckeln till ett fel */
 const fraga=async(k,hus,vad)=>{let s;try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...k&&{kod:k},...hus&&{hus,...vad}}),signal:AbortSignal.timeout(15000)});s=await r.json()}catch(x){return 'nat'}
  if(!s.alla)return FEL[s.fel]?s.fel:'nat';R=s;if(k)kaka(k);return s.fel||null};
@@ -69,7 +69,7 @@ const hamta=async()=>{let f=await fraga(kod);for(let i=1;f==='nat'&&i<4;i++){if(
 let efter=null;const fragaKod=g=>{efter=g;$('kodi').value='';$('kodf').textContent='';$('kod').showModal();$('kodi').focus()};
 $('kodx').onclick=()=>$('kod').close();
 $('kod').querySelector('form').onsubmit=async v=>{v.preventDefault();const b=$('kod').querySelector('.pri');if(b.disabled)return;b.disabled=true;$('kodf').textContent='';const k=$('kodi').value,f=await fraga(k,...efter||[]);b.disabled=false;
- if(f&&f!=='max'){$('kodf').textContent=FEL[f];$('kodi').select();return}const g=efter;$('kod').close();if(g?.[1].text!=null){sparad(g[0]);return}visa();if(f&&g)sag(g[0],f)};
+ if(f){$('kodf').textContent=FEL[f];$('kodi').select();return}const g=efter;$('kod').close();if(g?.[1].text!=null){sparad(g[0]);return}visa()};
 const sag=(k,f)=>{const x=$('list').querySelector(`[data-hus="${k}"] .fm`);if(x)x.textContent=FEL[f]};
 const valj=async(k,val,b)=>{if(!kod){fragaKod([k,{val}]);return}if(b.getAttribute('aria-busy'))return;b.setAttribute('aria-busy','true');const f=await fraga(kod,k,{val});b.removeAttribute('aria-busy');
  if(f==='kod'){kaka(null);fragaKod([k,{val}]);return}const iKort=b.matches('.fav');visa();if(f)sag(k,f);if(iKort)$('list').querySelector(`[data-fav="${k}"]`)?.focus({preventScroll:true})};
