@@ -1,15 +1,15 @@
 'use strict';
 const $=i=>document.getElementById(i),kr=v=>Math.round(v).toLocaleString('sv-SE').replace(/\s/g,'\u00a0')+'\u00a0kr',e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LO=['Frankrike','Italien','Österrike','Spanien','Portugal','Kanada'].filter(c=>D.some(d=>d.co===c));
+const LO=['Frankrike','Italien','Österrike','Slovenien','Spanien','Portugal','Kanada'].filter(c=>D.some(d=>d.co===c));
 /* Prisnivå: restaurang och hotell, matvaror (Eurostat, Kanada från OECD, 2024) */
-const PL={Frankrike:[110,111.5],Italien:[106.9,104],Österrike:[110,110.9],Portugal:[75.5,100.6],Spanien:[83.9,94.6],Kanada:[119,126]},SE=[116.7,106.7];
+const PL={Frankrike:[110,111.5],Italien:[106.9,104],Österrike:[110,110.9],Portugal:[75.5,100.6],Spanien:[83.9,94.6],Kanada:[119,126],Slovenien:[90.1,99.3]},SE=[116.7,106.7];
 const BAG=2500,MAX=70000,WS=['26','28'],MON={'06':'juni','07':'juli'},FOTO='?im_w=';
 const parts=(d,w)=>[['Boende',d.ve[w].house/3,'#0b7f8c'],['Flyg och väskor',d.ve[w].fly+BAG,'#d2361f'],['Hyrbil',d.ve[w].bil,'#e39a2d'],['Bränsle och vägtull',d.fuel,'#a8743a'],['Mat',d.mat,'#3a9a6b'],['Aktiviteter',d.akt,'#8a6fc0']];
 const tot=(d,w)=>d.ve[w]?parts(d,w).reduce((a,p)=>a+p[1],0):null,bokad=d=>!!d.slut||WS.every(w=>!d.ve[w]||d.ve[w].bokad),har=d=>WS.filter(w=>d.ve[w]&&(bokad(d)||!d.ve[w].bokad)),lagst=d=>Math.min(...har(d).map(w=>tot(d,w))),varm=d=>Math.min(...har(d).map(w=>d.ve[w].te.mx));
 const dag=x=>+x.slice(8)+' '+MON[x.slice(5,7)],per=v=>v.d[0].slice(5,7)===v.d[1].slice(5,7)?+v.d[0].slice(8)+'–'+dag(v.d[1]):dag(v.d[0])+'–'+dag(v.d[1]);
 const vecka=(d,w)=>w==='26'?(d.ve[26]?per(d.ve[26]):'28 juni–5 juli'):'Vecka 28, '+(d.ve[w]?per(d.ve[w]):'12–19 juli');
 const betyg=d=>[...d.om,!d.revs?['Airbnb-gästerna',0,'Nytt på Airbnb, inga omdömen än. Räknas inte i snittet']:['Airbnb-gästerna',parseFloat(d.rate.replace(',','.')),`${d.revs} omdömen${d.revs<15?', alltså få':''}`]],snitt=d=>betyg(d).reduce((a,o)=>a+o[1],0)/(d.revs?6:5),nara=d=>!/^Inget/.test(d.can);
-const fl=c=>`<i class="fl ${{Frankrike:'fr',Italien:'it',Österrike:'at',Spanien:'es',Portugal:'pt',Kanada:'ca'}[c]}" aria-hidden="true"></i>`;
+const fl=c=>`<i class="fl ${{Frankrike:'fr',Italien:'it',Österrike:'at',Slovenien:'si',Spanien:'es',Portugal:'pt',Kanada:'ca'}[c]}" aria-hidden="true"></i>`;
 const pr=v=>`<span class="pr" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i style="--f:${Math.max(0,Math.min(1,v-i))*100}%"></i>`).join('')}</span>`;
 let so='land';try{const s=localStorage.getItem('sommarhus-sort');if(['land','snitt','tot','sval','akt'].includes(s))so=s}catch(x){}
 
@@ -44,6 +44,7 @@ const FOLK={
 Frankrike:[2,4,'Störst skillnad av alla länder. Skollovet börjar 3 juli, så den tidiga veckan är nästan helt före lovet. 2023 hade hela landet 65 till 80 % fler vistelser per vecka när lovet väl kommit i gång. Tydligast vid Rivieran, i Ardèche och på Atlantkusten. I Alperna märks det mest vid badsjöar och liftar. Nationaldagen 14 juli ger extra mycket folk.'],
 Italien:[3,4,'Liten skillnad. Skolorna slutar redan i juni och toppen kommer i augusti. Gardasjön är välbesökt båda veckorna, medan Dolomiterna fylls på allt mer under juli. På Sicilien är stränderna fullast på helgerna och i augusti.'],
 Österrike:[3,4,'Något fler vecka 28. Tyskarna kommer i omgångar: några delstater har lov från 28 juni, men Nordrhein-Westfalen först från 19 juli och Bayern från 2 augusti.'],
+Slovenien:[3,4,'Fler vecka 28. Hela juli har ungefär hälften fler övernattningar än juni, och augusti är ännu fullare. Bohinj och Piran är välbesökta under hela skollovet, så räkna med ont om parkering soliga dagar. Most na Soči är mindre och lugnare.'],
 Spanien:[3,4,'Skolorna slutar i juni och toppen är i augusti. Stranden i Getaria är liten och fylls soliga helger. I söder är det mycket folk på stränderna redan i juli, men La Herradura och Altea är lugnare än de stora badorterna.'],
 Portugal:[2,3,'Lugnast av länderna. Dourodalen och Gerês har få besökare jämfört med kusten, och det blir mest folk i augusti. Sintra och Cascais är välbesökta hela sommaren.'],
 Kanada:[3,4,'Högsäsong hela juli. I Tremblant blir det mest folk de två sista veckorna, när byggbranschen i Québec har semester. Banff och Lake Louise är fulla i juli och augusti, medan Golden och Panorama är lugnare.']},FN=['','Lugnt','Ganska lugnt','Lagom','Mycket folk','Fullt'];

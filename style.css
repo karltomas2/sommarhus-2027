@@ -68,7 +68,7 @@ article{gap:36px;padding-block:52px}article h3{font-size:clamp(28px,3vw,38px);le
 .map.m{display:none}@media(max-width:700px){.map.m{display:block;margin-top:22px}}
 /* flaggor, förenklade till ränder */
 .fl{display:inline-block;flex:none;width:21px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-1px;box-shadow:0 0 0 1px light-dark(#0b2f3626,#ffffff30)}
-.fr{background:linear-gradient(90deg,#1f3f94 33%,#fff 33% 67%,#d8303c 67%)}.it{background:linear-gradient(90deg,#1a8a4c 33%,#fff 33% 67%,#cd2f3a 67%)}.at{background:linear-gradient(#d8303c 33%,#fff 33% 67%,#d8303c 67%)}.es{background:linear-gradient(#c1272d 26%,#f7c52e 26% 74%,#c1272d 74%)}.pt{background:linear-gradient(90deg,#157347 40%,#d8303c 40%)}.ca{background:linear-gradient(90deg,#d8303c 27%,#fff 27% 73%,#d8303c 73%)}
+.fr{background:linear-gradient(90deg,#1f3f94 33%,#fff 33% 67%,#d8303c 67%)}.it{background:linear-gradient(90deg,#1a8a4c 33%,#fff 33% 67%,#cd2f3a 67%)}.at{background:linear-gradient(#d8303c 33%,#fff 33% 67%,#d8303c 67%)}.es{background:linear-gradient(#c1272d 26%,#f7c52e 26% 74%,#c1272d 74%)}.pt{background:linear-gradient(90deg,#157347 40%,#d8303c 40%)}.si{background:linear-gradient(#fff 33%,#2456a6 33% 67%,#d8303c 67%)}.ca{background:linear-gradient(90deg,#d8303c 27%,#fff 27% 73%,#d8303c 73%)}
 #var,.flr{display:none}
 @media(min-width:1000px){.band,.land,.kort,.rad,.hero{padding-left:max(5vw,164px)}
 #var{display:block;position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:4;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}#var.pa{opacity:1;visibility:visible}
